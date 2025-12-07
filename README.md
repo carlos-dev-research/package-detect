@@ -15,7 +15,7 @@ Accurate package detection is a foundational step in logistics and warehouse aut
    We chose RF-DETR for this project, which uses an attention-based detection mechanism and does not rely on anchor boxes. According to Roboflow benchmarks, it performs well on COCO metrics and is suitable for real-time object detection. See [Benchmarks](https://rfdetr.roboflow.com/1.3.0/learn/benchmarks/)
 
 3. **Fine-Tuning Pipeline**  
-   Train model using current dataset.
+   Train model using current dataset. See [Notebook](./fine-tunning.ipynb)
 
 4. **Evaluation**  
    Benchmark models using metrics such as precision, recall and mean Average Precision (mAP).
