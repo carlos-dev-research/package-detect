@@ -1,14 +1,10 @@
 # package-detect
 
-A research project to evaluate object detection models for detecting packages. The goal is to study model performance before exploring continuous tracking.
+A research project to evaluate RF_DETR object detection models for detecting packages. The goal is to study model performance.
 
 ## Motivation
 
 Accurate package detection is a foundational step in logistics and warehouse automation. This project demonstrates a systematic approach to selecting, training, and evaluating models.
-
-## Thought Process
-
-The focus is on understanding model capabilities and performance differences. The workflow is structured to allow reproducible experiments and data-driven conclusions.
 
 ## Methodology
 
@@ -24,8 +20,12 @@ The focus is on understanding model capabilities and performance differences. Th
 4. **Evaluation**  
    Benchmark models using metrics such as precision, recall, mAP, and inference speed.
 
+![Metrics](./images/metrics_plot.png)
+
 5. **Deployment**  
-   Prepare the model for experimentation and future continuous tracking applications.
+   Deploy the model as gradio UI to be used by others ([Script](./deploy.py))
+
+![Image](./images/gradio.png)
 
 ## Resources
 - [Dataset](https://universe.roboflow.com/ammar-s/packages-v4)
