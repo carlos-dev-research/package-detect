@@ -206,6 +206,12 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
-Packages-V4-7
-output
-flagging
+# Project
+# Dataset downloaded by package_detect.collect (pinned version 7)
+Packages-V4-7/
+# Gradio app output (flagged samples, cache)
+flagging/
+.gradio/
+# Model weights (folder kept via .gitkeep, contents ignored)
+weight/*
+!weight/.gitkeep

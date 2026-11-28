@@ -1,0 +1,137 @@
+:root {
+  --bg: #fbfbfa;
+  --panel: #ffffff;
+  --text: #1d1d1b;
+  --muted: #6b6b66;
+  --border: #e3e2dd;
+  --accent: #2f6fde;
+  --accent-soft: #e8effc;
+  --grid: rgba(0, 0, 0, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --panel: #1f1f1d;
+    --text: #ecebe6;
+    --muted: #9a9993;
+    --border: #33322f;
+    --accent: #7aa7ff;
+    --accent-soft: #23304a;
+    --grid: rgba(255, 255, 255, 0.1);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.top { padding: 24px 32px 8px; }
+.top h1 { margin: 0; font-size: 22px; }
+.sub { margin: 4px 0 0; color: var(--muted); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  padding: 16px 32px 48px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.index, .view { min-width: 0; } /* let long names wrap instead of widening the grid */
+.index a, .view h2, .view .meta, td { overflow-wrap: anywhere; }
+
+.index, .view, .card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.index { padding: 16px; position: sticky; top: 16px; }
+.index h2 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.index ul { list-style: none; margin: 0; padding: 0; }
+.index a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.index a:hover { background: var(--bg); }
+.index a.active { background: var(--accent-soft); }
+.index .name { display: block; font-weight: 600; }
+.index .meta { display: block; font-size: 12px; color: var(--muted); }
+
+.view { padding: 24px; min-height: 300px; }
+.view h2 { margin: 0; font-size: 20px; }
+.view h3 { margin: 28px 0 10px; font-size: 15px; }
+.view .meta { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+
+.muted { color: var(--muted); }
+.error { color: #c0392b; }
+
+.chart-box { position: relative; height: 340px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+pre {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  overflow: auto;
+  font-size: 13px;
+}
+
+/* ---------- PDF export ---------- */
+
+.export {
+  float: right;
+  margin-left: 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.export:hover { border-color: var(--accent); color: var(--accent); }
+
+.chart-img { display: block; width: 100%; height: auto; }
+
+/* Light palette while exporting, even if the system is in dark mode. */
+:root.exporting {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --text: #1d1d1b;
+  --muted: #6b6b66;
+  --border: #e3e2dd;
+  --accent: #2f6fde;
+  --accent-soft: #e8effc;
+  --grid: rgba(0, 0, 0, 0.08);
+}
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #ffffff; }
+  .index, .export, .top .sub { display: none; }
+  .top { padding: 0 0 8px; }
+  .layout { display: block; padding: 0; }
+  .view { border: none; padding: 0; }
+  .chart-img, table, tr { break-inside: avoid; }
+  h3 { break-after: avoid; }
+}
